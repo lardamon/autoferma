@@ -1,0 +1,71 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+
+type LeadFormProps = {
+  variant: "desktop" | "mobile";
+};
+
+export function LeadForm({ variant }: LeadFormProps) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+
+  async function submitLead(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("sending");
+    const form = event.currentTarget;
+    const payload = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const response = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error("Lead delivery failed");
+      setStatus("sent");
+      form.reset();
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <form className={`${variant}-lead-form`} onSubmit={submitLead}>
+      <div className={`${variant}-form-heading`}>
+        <span className="section-kicker">ПЕРСОНАЛЬНЫЙ РАСЧЁТ</span>
+        <h2>Расскажите, какой автомобиль вам нужен</h2>
+      </div>
+      <label>
+        <span>Автомобиль</span>
+        <input
+          name="car"
+          placeholder="Марка, модель, комплектация"
+          required
+        />
+      </label>
+      <label>
+        <span>Страна доставки</span>
+        <input name="destination" placeholder="Например, Казахстан" required />
+      </label>
+      <label>
+        <span>Ваше имя</span>
+        <input name="name" placeholder="Как к вам обращаться" required />
+      </label>
+      <label>
+        <span>Телефон или мессенджер</span>
+        <input name="contact" placeholder="+7 900 000-00-00" required />
+      </label>
+      <button type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Отправляем…" : "Отправить заявку"}
+      </button>
+      <p className={`${variant}-form-note`} aria-live="polite">
+        {status === "sent" && "Заявка принята. Мы свяжемся с вами."}
+        {status === "error" && "Не удалось отправить. Попробуйте ещё раз."}
+        {status === "idle" &&
+          "Нажимая кнопку, вы соглашаетесь на обработку контактных данных."}
+      </p>
+    </form>
+  );
+}
