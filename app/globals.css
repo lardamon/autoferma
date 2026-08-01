@@ -1278,9 +1278,11 @@ a {
 }
 
 .desktop-social-dock a img {
-  height: 21px;
+  display: block;
+  height: 30px;
+  object-fit: contain;
   transition: filter 180ms ease, transform 180ms ease;
-  width: 21px;
+  width: 30px;
 }
 
 .desktop-social-dock a:hover img {
@@ -1592,7 +1594,7 @@ a {
   .mobile-social-dock a,
   .mobile-social-dock button { align-items: center; backdrop-filter: blur(12px); background: rgba(8,17,27,.82); border: 1px solid rgba(213,186,142,.55); border-radius: 50%; color: var(--paper); display: flex; font-size: 7px; font-weight: 700; height: 40px; justify-content: center; padding: 0; width: 40px; }
   .mobile-social-dock button { border: 0; position: relative; }
-  .mobile-social-dock a img { height: 18px; width: 18px; }
+  .mobile-social-dock a img { display: block; height: 27px; object-fit: contain; width: 27px; }
 }
 
 @media (min-width: 768px) and (max-width: 1050px) {
