@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { withBasePath } from "../deployment";
 
 type LeadFormProps = {
   variant: "desktop" | "mobile";
@@ -18,7 +19,7 @@ export function LeadForm({ variant }: LeadFormProps) {
     const payload = Object.fromEntries(new FormData(form).entries());
 
     try {
-      const response = await fetch("/api/lead", {
+      const response = await fetch(withBasePath("/api/lead"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

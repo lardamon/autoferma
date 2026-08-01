@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import countries from "world-countries";
 import { AutofermaSite } from "./components/AutofermaSite";
 
@@ -9,13 +8,7 @@ export type CountryOption = {
   lng: number;
 };
 
-export default async function Home() {
-  const requestHeaders = await headers();
-  const detectedCountry =
-    requestHeaders.get("cf-ipcountry") ??
-    requestHeaders.get("x-vercel-ip-country") ??
-    "AE";
-
+export default function Home() {
   const countryOptions: CountryOption[] = countries
     .filter((country) => country.cca2 && country.latlng?.length === 2)
     .map((country) => ({
@@ -29,7 +22,7 @@ export default async function Home() {
   return (
     <AutofermaSite
       countries={countryOptions}
-      initialCountry={detectedCountry}
+      initialCountry="AE"
     />
   );
 }

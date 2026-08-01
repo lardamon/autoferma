@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import "@fontsource-variable/montserrat";
 import "./globals.css";
+import { withBasePath } from "./deployment";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host =
-    requestHeaders.get("x-forwarded-host") ??
-    requestHeaders.get("host") ??
-    "localhost:3000";
-  const protocol =
-    requestHeaders.get("x-forwarded-proto") ??
-    (host.includes("localhost") ? "http" : "https");
-  const metadataBase = new URL(`${protocol}://${host}`);
+export function generateMetadata(): Metadata {
+  const metadataBase = new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  );
 
   return {
     metadataBase,
@@ -20,20 +14,20 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Подбор, проверка, покупка и доставка автомобилей из США, Канады и Европы по всему миру.",
     icons: {
-      icon: "/logo.svg",
-      shortcut: "/logo.svg",
+      icon: withBasePath("/logo.svg"),
+      shortcut: withBasePath("/logo.svg"),
     },
     openGraph: {
       title: "autoferma — автомобили без границ",
       description: "Подбор и доставка из США, Канады и Европы.",
-      images: [{ url: "/og.jpg", width: 1792, height: 938 }],
+      images: [{ url: withBasePath("/og.jpg"), width: 1792, height: 938 }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: "autoferma — автомобили без границ",
       description: "Подбор и доставка из США, Канады и Европы.",
-      images: ["/og.jpg"],
+      images: [withBasePath("/og.jpg")],
     },
   };
 }

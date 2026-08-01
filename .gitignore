@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-pages/
 /.vinext/
 /out/
 
@@ -43,3 +44,4 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/tools/blender/*report.json

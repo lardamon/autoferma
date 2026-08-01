@@ -1,0 +1,311 @@
+.page {
+  --red: #9f1014;
+  --hot: #ff7763;
+  background: #020306;
+  color: #f3f0ea;
+  min-height: 100%;
+}
+
+.sequence {
+  --scroll-progress: 0;
+  background: #020306;
+  height: 460vh;
+  position: relative;
+}
+
+.sticky {
+  background: #030305;
+  height: 100vh;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+}
+
+.canvas,
+.poster,
+.vignette {
+  inset: 0;
+  height: 100%;
+  position: absolute;
+  width: 100%;
+}
+
+.canvas {
+  display: block;
+  z-index: 2;
+}
+
+.poster {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .5s ease;
+  z-index: 1;
+}
+
+.posterVisible {
+  opacity: .76;
+}
+
+.vignette {
+  background:
+    linear-gradient(90deg, rgba(3, 3, 5, .72) 0%, transparent 28%, transparent 82%, rgba(3, 3, 5, .16) 100%),
+    linear-gradient(180deg, rgba(3, 3, 5, .48) 0%, transparent 19%, transparent 71%, rgba(3, 3, 5, .44) 100%),
+    radial-gradient(circle at 58% 48%, transparent 44%, rgba(0, 0, 0, .28) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.header {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, .11);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  height: 82px;
+  left: 4vw;
+  position: absolute;
+  right: 4vw;
+  top: 0;
+  z-index: 6;
+}
+
+.brand {
+  font-size: 17px;
+  font-weight: 610;
+  letter-spacing: .24em;
+}
+
+.headerMeta {
+  color: rgba(255, 255, 255, .45);
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+
+.contact {
+  border-bottom: 1px solid rgba(255, 119, 99, .7);
+  font-size: 9px;
+  justify-self: end;
+  letter-spacing: .18em;
+  padding: 10px 0;
+  text-transform: uppercase;
+}
+
+.intro {
+  left: 6vw;
+  position: absolute;
+  top: 25vh;
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1);
+  z-index: 5;
+}
+
+.intro > span,
+.finalCta > span {
+  color: rgba(255, 119, 99, .86);
+  display: block;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .26em;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  font-size: clamp(46px, 5.4vw, 86px);
+  font-weight: 350;
+  letter-spacing: -.055em;
+  line-height: .84;
+  margin: 0;
+}
+
+.intro p {
+  color: rgba(255, 255, 255, .52);
+  font-size: 11px;
+  letter-spacing: .06em;
+  line-height: 1.8;
+  margin: 34px 0 0 4px;
+}
+
+.chapterRail {
+  bottom: 8vh;
+  display: flex;
+  gap: 30px;
+  left: 6vw;
+  position: absolute;
+  z-index: 5;
+}
+
+.chapterRail span {
+  color: rgba(255, 255, 255, .25);
+  font-size: 8px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: color .5s ease, text-shadow .5s ease;
+}
+
+.sequence[data-phase="0"] .chapterRail span:nth-child(1),
+.sequence[data-phase="1"] .chapterRail span:nth-child(2),
+.sequence[data-phase="2"] .chapterRail span:nth-child(3),
+.sequence[data-phase="3"] .chapterRail span:nth-child(4) {
+  color: #ff8270;
+  text-shadow: 0 0 18px rgba(255, 60, 40, .7);
+}
+
+.sequence:not([data-phase="0"]) .intro {
+  opacity: 0;
+  transform: translate3d(0, -30px, 0);
+}
+
+.scrollCue {
+  align-items: center;
+  bottom: 7.6vh;
+  display: flex;
+  gap: 13px;
+  position: absolute;
+  right: 6vw;
+  transition: opacity .5s ease;
+  z-index: 5;
+}
+
+.scrollCue span {
+  color: rgba(255, 255, 255, .4);
+  font-size: 8px;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.scrollCue i {
+  animation: pulse 1.8s ease-in-out infinite;
+  background: #ff765f;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(255, 50, 32, .72);
+  height: 5px;
+  width: 5px;
+}
+
+.sequence:not([data-phase="0"]) .scrollCue {
+  opacity: 0;
+}
+
+.finalCta {
+  left: 6vw;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 24vh;
+  transform: translate3d(0, 32px, 0);
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1);
+  z-index: 5;
+}
+
+.finalCta h2 {
+  font-size: clamp(36px, 4.2vw, 68px);
+  font-weight: 360;
+  letter-spacing: -.045em;
+  line-height: .98;
+  margin: 0 0 34px;
+}
+
+.finalCta p {
+  color: rgba(255, 255, 255, .5);
+  font-size: 10px;
+  letter-spacing: .055em;
+  line-height: 1.8;
+  margin: -13px 0 28px;
+}
+
+.finalCta button {
+  background: rgba(118, 9, 12, .13);
+  border: 1px solid rgba(255, 110, 91, .7);
+  color: #fff;
+  cursor: pointer;
+  font-size: 9px;
+  letter-spacing: .2em;
+  padding: 17px 26px;
+  text-transform: uppercase;
+}
+
+.sequence[data-phase="3"] .finalCta {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.loader {
+  align-items: center;
+  background: #020306;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+  transition: opacity .7s ease .2s, visibility .7s ease .2s;
+  z-index: 12;
+}
+
+.loader span {
+  color: rgba(255, 255, 255, .42);
+  font-size: 8px;
+  letter-spacing: .28em;
+}
+
+.loader strong {
+  color: #ff6d59;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .2em;
+}
+
+.loaderDone {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; transform: scale(.68); }
+}
+
+@media (max-width: 760px) {
+  .sequence { height: 410vh; }
+  .header {
+    grid-template-columns: 1fr auto;
+    height: 68px;
+    left: 20px;
+    right: 20px;
+  }
+  .headerMeta { display: none; }
+  .brand { font-size: 14px; }
+  .contact { font-size: 7px; }
+  .vignette {
+    background:
+      linear-gradient(180deg, rgba(2,3,6,.58), transparent 22%, transparent 65%, rgba(2,3,6,.82)),
+      radial-gradient(circle at 58% 48%, transparent 38%, rgba(0,0,0,.4) 100%);
+  }
+  .intro,
+  .finalCta {
+    left: 24px;
+    right: 24px;
+    top: 18vh;
+  }
+  .intro h1 { font-size: clamp(47px, 15vw, 72px); }
+  .intro p { margin-top: 24px; }
+  .chapterRail {
+    bottom: 5vh;
+    gap: 0;
+    justify-content: space-between;
+    left: 24px;
+    right: 24px;
+  }
+  .chapterRail span { font-size: 6px; letter-spacing: .08em; }
+  .scrollCue { bottom: 9vh; left: 24px; right: auto; }
+  .finalCta h2 { font-size: 42px; }
+  .poster { object-position: 58% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollCue i { animation: none; }
+  .intro,
+  .finalCta,
+  .loader { transition-duration: .01ms; }
+}
