@@ -319,7 +319,7 @@ a {
   justify-content: space-between;
   left: 4vw;
   position: absolute;
-  right: 4vw;
+  right: max(8vw, 104px);
 }
 
 .desktop-hero-bottom > div {
@@ -1297,6 +1297,7 @@ a {
 
 .dock-scroll-top {
   background: conic-gradient(var(--gold-soft) var(--scroll-progress), rgba(213, 186, 142, .18) 0) !important;
+  order: 3;
 }
 
 .dock-scroll-top::before {
@@ -1474,7 +1475,7 @@ a {
     bottom: 38px;
     left: 20px;
     position: absolute;
-    right: 70px;
+    right: 88px;
     opacity: var(--hero-fade);
   }
 
