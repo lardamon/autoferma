@@ -1,7 +1,7 @@
 export const brand = {
   name: "autoferma",
   telegramUrl: "#lead",
-  whatsappUrl: "#lead",
+  whatsappUrl: "https://wa.me/77087477070",
 };
 
 // Временные значения — заменим на подтверждённые цифры заказчика.

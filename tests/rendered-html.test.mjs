@@ -39,16 +39,19 @@ test("server-renders the Autoferma landing page", async () => {
   assert.match(html, /550 000\+/);
   assert.match(html, /https:\/\/www\.instagram\.com\/autoferma_\//);
   assert.match(html, /https:\/\/www\.tiktok\.com\/@autoferma/);
+  assert.match(html, /https:\/\/wa\.me\/77087477070/);
   assert.doesNotMatch(html, /SCROLL/);
   assert.doesNotMatch(html, /Контакты будут добавлены позже/);
   assert.doesNotMatch(html, /ОБЩАЯ АУДИТОРИЯ/);
 });
 
 test("ships optimized visual assets and independent mobile styling", async () => {
-  const [component, css, siteData] = await Promise.all([
+  const [component, css, siteData, leadRoute, telegramWebhook] = await Promise.all([
     readFile(new URL("../app/components/AutofermaSite.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/siteData.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/api/lead/route.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/api/telegram/webhook/route.ts", import.meta.url), "utf8"),
   ]);
 
   assert.match(component, /className="desktop-site"/);
@@ -56,9 +59,12 @@ test("ships optimized visual assets and independent mobile styling", async () =>
   assert.match(css, /@media \(max-width: 767px\)/);
   assert.match(css, /url\("\/assets\/hero\.webp"\)/);
   assert.match(css, /studio-background\.webp/);
+  assert.match(css, /premium-cursor-contrast/);
   assert.doesNotMatch(css, /premium-cursor-ring::before/);
   assert.match(siteData, /\/assets\/process\/01-selection\.webp/);
   assert.match(siteData, /\/assets\/process\/06-handover\.webp/);
+  assert.match(leadRoute, /Взять в работу/);
+  assert.match(telegramWebhook, /В работе/);
 
   const assets = [
     "../public/assets/hero.webp",

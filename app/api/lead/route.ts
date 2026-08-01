@@ -23,11 +23,12 @@ export async function POST(request: Request) {
   }
 
   const message = [
-    "Новая заявка с autoferma",
-    `Имя: ${lead.name}`,
-    `Контакт: ${lead.contact}`,
+    "🚘 Новая заявка с autoferma",
+    "",
     `Автомобиль: ${lead.car}`,
     `Страна доставки: ${lead.destination}`,
+    `Имя: ${lead.name}`,
+    `Телефон: ${lead.contact}`,
   ].join("\n");
 
   const deliveries: Promise<Response>[] = [];
@@ -39,7 +40,15 @@ export async function POST(request: Request) {
       fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text: message }),
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: message,
+          reply_markup: {
+            inline_keyboard: [
+              [{ text: "Взять в работу", callback_data: "take_lead" }],
+            ],
+          },
+        }),
       }),
     );
   }

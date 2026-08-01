@@ -57,7 +57,11 @@ export function LeadForm({ variant }: LeadFormProps) {
         <span>Телефон или мессенджер</span>
         <input name="contact" placeholder="+7 900 000-00-00" required />
       </label>
-      <button type="submit" disabled={status === "sending"}>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        data-cursor-contrast={variant === "desktop" ? "always" : undefined}
+      >
         {status === "sending" ? "Отправляем…" : "Отправить заявку"}
       </button>
       <p className={`${variant}-form-note`} aria-live="polite">

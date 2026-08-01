@@ -90,6 +90,27 @@ body {
   }
   .cursor-hover .premium-cursor-dot { height: 3px; margin: -1.5px 0 0 -1.5px; width: 3px; }
   .cursor-down .premium-cursor-ring { height: 38px; margin: -19px 0 0 -19px; width: 38px; }
+
+  .premium-cursor-contrast {
+    clip-path: inset(0 100% 100% 0);
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+  }
+
+  .premium-cursor-contrast .premium-cursor-dot {
+    background: var(--ink);
+    box-shadow: none;
+  }
+
+  .premium-cursor-contrast .premium-cursor-ring {
+    border-color: var(--ink);
+  }
+
+  .cursor-hover .premium-cursor-contrast .premium-cursor-ring {
+    background: rgba(7, 16, 26, .12);
+    border-color: var(--ink);
+  }
 }
 
 .reveal-ready [data-reveal] {
@@ -853,7 +874,9 @@ a {
 }
 
 .desktop-case-shade {
-  background: linear-gradient(180deg, rgba(5, 12, 19, .06) 20%, rgba(5, 12, 19, .36) 58%, rgba(5, 12, 19, .96));
+  background:
+    linear-gradient(90deg, rgba(5, 12, 19, .22), transparent 42%, rgba(5, 12, 19, .08)),
+    linear-gradient(180deg, rgba(5, 12, 19, .12) 12%, rgba(5, 12, 19, .36) 48%, rgba(5, 12, 19, .98) 88%);
   inset: 0;
   position: absolute;
 }
@@ -1555,7 +1578,7 @@ a {
   .mobile-case-list { display: grid; gap: 12px; }
   .mobile-case-list article { background: #09131d; height: 330px; overflow: hidden; padding: 18px; position: relative; }
   .mobile-case-image { filter: saturate(.72) contrast(1.04) brightness(.85); height: 100%; inset: 0; object-fit: cover; position: absolute; width: 100%; }
-  .mobile-case-shade { background: linear-gradient(180deg, rgba(5,12,19,.07), rgba(5,12,19,.22) 48%, rgba(5,12,19,.96)); inset: 0; position: absolute; }
+  .mobile-case-shade { background: linear-gradient(180deg, rgba(5,12,19,.68), rgba(5,12,19,.2) 27%, rgba(5,12,19,.42) 51%, rgba(5,12,19,.98) 84%); inset: 0; position: absolute; }
   .mobile-case-list article > span { color: rgba(255,255,255,.72); font-size: 8px; letter-spacing: .11em; position: relative; text-transform: uppercase; z-index: 1; }
   .mobile-case-meta { bottom: 20px; left: 18px; position: absolute; right: 18px; z-index: 1; }
   .mobile-case-list strong { color: var(--gold-soft); display: block; font-size: 19px; font-weight: 500; text-transform: uppercase; }

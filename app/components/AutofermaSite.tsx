@@ -93,6 +93,9 @@ function useRevealEffects() {
 function PremiumCursor() {
   const dotRef = useRef<HTMLSpanElement>(null);
   const ringRef = useRef<HTMLSpanElement>(null);
+  const contrastDotRef = useRef<HTMLSpanElement>(null);
+  const contrastRingRef = useRef<HTMLSpanElement>(null);
+  const contrastLayerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -100,7 +103,10 @@ function PremiumCursor() {
 
     const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!dot || !ring) return;
+    const contrastDot = contrastDotRef.current;
+    const contrastRing = contrastRingRef.current;
+    const contrastLayer = contrastLayerRef.current;
+    if (!dot || !ring || !contrastDot || !contrastRing || !contrastLayer) return;
 
     let mouseX = -100;
     let mouseY = -100;
@@ -114,14 +120,53 @@ function PremiumCursor() {
       ringY += (mouseY - ringY) * 0.16;
       dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
       ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      contrastDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+      contrastRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       frame = window.requestAnimationFrame(render);
+    };
+    const updateContrastMask = (x: number, y: number) => {
+      const radius = 25;
+      const targets = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-cursor-contrast]"),
+      );
+      const target = targets.find((element) => {
+        if (
+          element.dataset.cursorContrast === "hover" &&
+          !element.matches(":hover")
+        ) {
+          return false;
+        }
+        const rect = element.getBoundingClientRect();
+        return (
+          x + radius >= rect.left &&
+          x - radius <= rect.right &&
+          y + radius >= rect.top &&
+          y - radius <= rect.bottom
+        );
+      });
+
+      if (!target) {
+        contrastLayer.style.clipPath = "inset(0 100% 100% 0)";
+        return;
+      }
+
+      const rect = target.getBoundingClientRect();
+      const top = Math.max(0, rect.top);
+      const right = Math.max(0, window.innerWidth - Math.min(window.innerWidth, rect.right));
+      const bottom = Math.max(0, window.innerHeight - Math.min(window.innerHeight, rect.bottom));
+      const left = Math.max(0, rect.left);
+      contrastLayer.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
     };
     const move = (event: PointerEvent) => {
       mouseX = event.clientX;
       mouseY = event.clientY;
+      updateContrastMask(mouseX, mouseY);
       document.documentElement.classList.add("cursor-visible");
     };
-    const leave = () => document.documentElement.classList.remove("cursor-visible");
+    const leave = () => {
+      document.documentElement.classList.remove("cursor-visible");
+      contrastLayer.style.clipPath = "inset(0 100% 100% 0)";
+    };
     const over = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
       const interactive = target?.closest("a, button, select, .desktop-case-card");
@@ -157,6 +202,10 @@ function PremiumCursor() {
     <div className="premium-cursor" aria-hidden="true">
       <span className="premium-cursor-dot" ref={dotRef} />
       <span className="premium-cursor-ring" ref={ringRef} />
+      <div className="premium-cursor-contrast" ref={contrastLayerRef}>
+        <span className="premium-cursor-dot" ref={contrastDotRef} />
+        <span className="premium-cursor-ring" ref={contrastRingRef} />
+      </div>
     </div>
   );
 }
@@ -197,7 +246,13 @@ function SocialDock({ variant }: { variant: "desktop" | "mobile" }) {
       <a href={brand.telegramUrl} aria-label="Telegram" title="Telegram">
         <img src="/assets/icons/telegram.svg" alt="" />
       </a>
-      <a href={brand.whatsappUrl} aria-label="WhatsApp" title="WhatsApp">
+      <a
+        href={brand.whatsappUrl}
+        aria-label="WhatsApp"
+        title="WhatsApp"
+        target="_blank"
+        rel="noreferrer"
+      >
         <img src="/assets/icons/whatsapp.svg" alt="" />
       </a>
     </div>
@@ -223,7 +278,11 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
           <a href="#cases">Кейсы</a>
           <a href="#socials">Соцсети</a>
         </nav>
-        <a className="desktop-header-cta" href="#lead">
+        <a
+          className="desktop-header-cta"
+          href="#lead"
+          data-cursor-contrast="hover"
+        >
           Оставить заявку
         </a>
       </header>
@@ -250,7 +309,11 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
             <span>ПОДБОР · ПРОВЕРКА · ПОКУПКА · ДОСТАВКА</span>
             <h1>Премиальные автомобили с полным сопровождением сделки</h1>
           </div>
-          <a className="desktop-primary-button" href="#lead">
+          <a
+            className="desktop-primary-button"
+            href="#lead"
+            data-cursor-contrast="always"
+          >
             Получить расчёт <span>↗</span>
           </a>
         </div>
@@ -350,7 +413,11 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
             </article>
           ))}
         </div>
-        <a className="desktop-primary-button desktop-cases-cta" href="#lead">
+        <a
+          className="desktop-primary-button desktop-cases-cta"
+          href="#lead"
+          data-cursor-contrast="always"
+        >
           Получить подборку <span>↗</span>
         </a>
       </section>
