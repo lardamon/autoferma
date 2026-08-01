@@ -26,14 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: "autoferma — автомобили без границ",
       description: "Подбор и доставка из США, Канады и Европы.",
-      images: [{ url: "/og.png", width: 1792, height: 938 }],
+      images: [{ url: "/og.jpg", width: 1792, height: 938 }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: "autoferma — автомобили без границ",
       description: "Подбор и доставка из США, Канады и Европы.",
-      images: ["/og.png"],
+      images: ["/og.jpg"],
     },
   };
 }
