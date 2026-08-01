@@ -1249,10 +1249,6 @@ a {
 .desktop-social-dock a,
 .desktop-social-dock button {
   align-items: center;
-  backdrop-filter: blur(14px);
-  background: rgba(8, 17, 27, 0.78);
-  border: 1px solid rgba(213, 186, 142, 0.55);
-  border-radius: 50%;
   display: flex;
   font-size: 8px;
   font-weight: 700;
@@ -1264,14 +1260,23 @@ a {
 }
 
 .desktop-social-dock button {
+  backdrop-filter: blur(14px);
+  background: rgba(8, 17, 27, 0.78);
   border: 0;
+  border-radius: 50%;
   color: var(--paper);
   cursor: pointer;
   padding: 0;
   position: relative;
 }
 
-.desktop-social-dock a:hover,
+.desktop-social-dock a {
+  background: transparent;
+  border: 0;
+  line-height: 0;
+  padding: 0;
+}
+
 .desktop-social-dock button:hover {
   background: var(--gold-soft);
   color: var(--ink);
@@ -1279,15 +1284,15 @@ a {
 
 .desktop-social-dock a img {
   display: block;
-  height: 30px;
+  height: 42px;
   object-fit: contain;
   transition: filter 180ms ease, transform 180ms ease;
-  width: 30px;
+  width: 42px;
 }
 
 .desktop-social-dock a:hover img {
-  filter: brightness(.15);
-  transform: scale(.92);
+  filter: drop-shadow(0 0 10px rgba(213, 186, 142, .48));
+  transform: scale(1.045);
 }
 
 .dock-scroll-top {
@@ -1592,9 +1597,10 @@ a {
 
   .mobile-social-dock { bottom: 16px; display: flex; flex-direction: column; gap: 8px; position: fixed; right: 14px; z-index: 40; }
   .mobile-social-dock a,
-  .mobile-social-dock button { align-items: center; backdrop-filter: blur(12px); background: rgba(8,17,27,.82); border: 1px solid rgba(213,186,142,.55); border-radius: 50%; color: var(--paper); display: flex; font-size: 7px; font-weight: 700; height: 40px; justify-content: center; padding: 0; width: 40px; }
-  .mobile-social-dock button { border: 0; position: relative; }
-  .mobile-social-dock a img { display: block; height: 27px; object-fit: contain; width: 27px; }
+  .mobile-social-dock button { align-items: center; color: var(--paper); display: flex; font-size: 7px; font-weight: 700; height: 40px; justify-content: center; padding: 0; width: 40px; }
+  .mobile-social-dock button { backdrop-filter: blur(12px); background: rgba(8,17,27,.82); border: 0; border-radius: 50%; position: relative; }
+  .mobile-social-dock a { background: transparent; border: 0; line-height: 0; }
+  .mobile-social-dock a img { display: block; height: 37px; object-fit: contain; width: 37px; }
 }
 
 @media (min-width: 768px) and (max-width: 1050px) {
