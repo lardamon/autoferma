@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { CountryOption } from "../page";
+import { withBasePath } from "../deployment";
 import {
   brand,
   cases,
@@ -244,7 +245,7 @@ function SocialDock({ variant }: { variant: "desktop" | "mobile" }) {
         <i />
       </button>
       <a href={brand.telegramUrl} aria-label="Telegram" title="Telegram">
-        <img src="/assets/icons/telegram.svg" alt="" />
+        <img src={withBasePath("/assets/icons/telegram.svg")} alt="" />
       </a>
       <a
         href={brand.whatsappUrl}
@@ -253,7 +254,7 @@ function SocialDock({ variant }: { variant: "desktop" | "mobile" }) {
         target="_blank"
         rel="noreferrer"
       >
-        <img src="/assets/icons/whatsapp.svg" alt="" />
+        <img src={withBasePath("/assets/icons/whatsapp.svg")} alt="" />
       </a>
     </div>
   );
@@ -288,7 +289,11 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
       </header>
 
       <section className="desktop-hero" id="top" ref={heroRef}>
-        <div className="desktop-hero-media" aria-hidden="true" />
+        <div
+          className="desktop-hero-media"
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${withBasePath("/assets/hero.webp")}")` }}
+        />
         <div className="desktop-hero-shade" />
         <div className="desktop-hero-stage">
           <div className="desktop-hero-message desktop-hero-message-left" key={`left-${heroIndex}`}>
@@ -296,7 +301,7 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
             <strong>{message.leftTitle}</strong>
           </div>
           <div className="desktop-hero-logo-wrap">
-            <img src="/logo.svg" alt="Autoferma" />
+            <img src={withBasePath("/logo.svg")} alt="Autoferma" />
             <p>Автомобили без границ</p>
           </div>
           <div className="desktop-hero-message desktop-hero-message-right" key={`right-${heroIndex}`}>
@@ -406,8 +411,8 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
                 <span>{item.model}</span>
                 <strong>{item.route}</strong>
                 <div>
-                  <small><img src="/assets/icons/calendar.svg" alt="" />{item.time}</small>
-                  <small><img src="/assets/icons/key.svg" alt="" />{item.service}</small>
+                  <small><img src={withBasePath("/assets/icons/calendar.svg")} alt="" />{item.time}</small>
+                  <small><img src={withBasePath("/assets/icons/key.svg")} alt="" />{item.service}</small>
                 </div>
               </div>
             </article>
@@ -422,7 +427,13 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
         </a>
       </section>
 
-      <section className="desktop-socials" id="socials">
+      <section
+        className="desktop-socials"
+        id="socials"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(7, 16, 26, .97) 0 38%, rgba(7, 16, 26, .67) 66%, rgba(7, 16, 26, .86)), linear-gradient(180deg, rgba(7, 16, 26, .22), rgba(7, 16, 26, .94)), url("${withBasePath("/assets/social/studio-background.webp")}")`,
+        }}
+      >
         <div className="desktop-socials-copy" data-reveal="left">
           <span className="section-kicker">AUTOFERMA В СОЦСЕТЯХ</span>
           <h2>Нас смотрят.<br />Нам доверяют.</h2>
@@ -442,7 +453,7 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
           >
             <span>INSTAGRAM · @AUTOFERMA_</span>
             <div className="desktop-social-card-screen">
-              <img src="/assets/social/instagram-profile.webp" alt="Профиль Autoferma в Instagram" />
+              <img src={withBasePath("/assets/social/instagram-profile.webp")} alt="Профиль Autoferma в Instagram" />
             </div>
             <div className="desktop-social-card-caption">
               <strong>415 000+</strong>
@@ -459,7 +470,7 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
           >
             <span>TIKTOK · @AUTOFERMA</span>
             <div className="desktop-social-card-screen">
-              <img src="/assets/social/tiktok-profile.webp" alt="Профиль Autoferma в TikTok" />
+              <img src={withBasePath("/assets/social/tiktok-profile.webp")} alt="Профиль Autoferma в TikTok" />
             </div>
             <div className="desktop-social-card-caption">
               <strong>550 000+</strong>
@@ -527,10 +538,14 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
       </nav>
 
       <section className="mobile-hero" id="mobile-top" ref={heroRef}>
-        <div className="mobile-hero-media" aria-hidden="true" />
+        <div
+          className="mobile-hero-media"
+          aria-hidden="true"
+          style={{ backgroundImage: `url("${withBasePath("/assets/hero.webp")}")` }}
+        />
         <div className="mobile-hero-shade" />
         <div className="mobile-hero-logo">
-          <img src="/logo.svg" alt="Autoferma" />
+          <img src={withBasePath("/logo.svg")} alt="Autoferma" />
           <span>АВТОМОБИЛИ БЕЗ ГРАНИЦ</span>
         </div>
         <div className="mobile-hero-message" key={heroIndex}>
@@ -603,8 +618,8 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
               <div className="mobile-case-meta">
                 <strong>{item.route}</strong>
                 <small>
-                  <span><img src="/assets/icons/calendar.svg" alt="" />{item.time}</span>
-                  <span><img src="/assets/icons/key.svg" alt="" />{item.service}</span>
+                  <span><img src={withBasePath("/assets/icons/calendar.svg")} alt="" />{item.time}</span>
+                  <span><img src={withBasePath("/assets/icons/key.svg")} alt="" />{item.service}</span>
                 </small>
               </div>
             </article>
@@ -613,7 +628,13 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
         <a className="mobile-primary-button" href="#mobile-lead">Получить подборку</a>
       </section>
 
-      <section className="mobile-socials" id="mobile-socials">
+      <section
+        className="mobile-socials"
+        id="mobile-socials"
+        style={{
+          backgroundImage: `linear-gradient(180deg, rgba(7,16,26,.48), rgba(7,16,26,.97)), url("${withBasePath("/assets/social/studio-background.webp")}")`,
+        }}
+      >
         <div data-reveal="up">
           <span className="section-kicker">AUTOFERMA В СОЦСЕТЯХ</span>
           <h2>Нас смотрят.<br />Нам доверяют.</h2>
@@ -623,12 +644,12 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
         <div className="mobile-audience" data-reveal="up">
           <a href="https://www.instagram.com/autoferma_/" target="_blank" rel="noreferrer" aria-label="Открыть Instagram Autoferma">
             <span>Instagram · @autoferma_</span>
-            <div><img src="/assets/social/instagram-profile.webp" alt="Профиль Autoferma в Instagram" /></div>
+            <div><img src={withBasePath("/assets/social/instagram-profile.webp")} alt="Профиль Autoferma в Instagram" /></div>
             <strong>415 000+</strong><small>подписчиков · открыть ↗</small>
           </a>
           <a href="https://www.tiktok.com/@autoferma" target="_blank" rel="noreferrer" aria-label="Открыть TikTok Autoferma">
             <span>TikTok · @autoferma</span>
-            <div><img src="/assets/social/tiktok-profile.webp" alt="Профиль Autoferma в TikTok" /></div>
+            <div><img src={withBasePath("/assets/social/tiktok-profile.webp")} alt="Профиль Autoferma в TikTok" /></div>
             <strong>550 000+</strong><small>подписчиков · открыть ↗</small>
           </a>
         </div>

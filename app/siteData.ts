@@ -1,3 +1,5 @@
+import { withBasePath } from "./deployment";
+
 export const brand = {
   name: "autoferma",
   telegramUrl: "#lead",
@@ -38,42 +40,42 @@ export const processSteps = [
     number: "01",
     title: "Подбор",
     text: "Находим автомобиль под ваш бюджет, требования и комплектацию.",
-    image: "/assets/process/01-selection.webp",
+    image: withBasePath("/assets/process/01-selection.webp"),
     imagePosition: "center 54%",
   },
   {
     number: "02",
     title: "Проверка",
     text: "Проверяем историю, состояние, документы и продавца до сделки.",
-    image: "/assets/process/02-inspection.webp",
+    image: withBasePath("/assets/process/02-inspection.webp"),
     imagePosition: "center 54%",
   },
   {
     number: "03",
     title: "Покупка",
     text: "Согласовываем финальную стоимость и полностью контролируем оплату.",
-    image: "/assets/process/03-purchase.webp",
+    image: withBasePath("/assets/process/03-purchase.webp"),
     imagePosition: "center 56%",
   },
   {
     number: "04",
     title: "Доставка",
     text: "Организуем морской и наземный маршрут до нужной точки мира.",
-    image: "/assets/process/04-delivery.webp",
+    image: withBasePath("/assets/process/04-delivery.webp"),
     imagePosition: "center 52%",
   },
   {
     number: "05",
     title: "Таможня и документы",
     text: "Готовим растаможку, реэкспортные и сопроводительные документы.",
-    image: "/assets/process/05-customs.webp",
+    image: withBasePath("/assets/process/05-customs.webp"),
     imagePosition: "center 52%",
   },
   {
     number: "06",
     title: "Передача клиенту",
     text: "Передаём автомобиль и полный комплект готовых документов.",
-    image: "/assets/process/06-handover.webp",
+    image: withBasePath("/assets/process/06-handover.webp"),
     imagePosition: "center 52%",
   },
 ];
@@ -84,7 +86,7 @@ export const cases = [
     route: "США → Дубай",
     time: "34 дня",
     service: "под ключ",
-    image: "/assets/cases/bentley-bentayga.webp",
+    image: withBasePath("/assets/cases/bentley-bentayga.webp"),
     position: "center 50%",
   },
   {
@@ -92,7 +94,7 @@ export const cases = [
     route: "Европа → Алматы",
     time: "28 дней",
     service: "под ключ",
-    image: "/assets/cases/mercedes-gle53.webp",
+    image: withBasePath("/assets/cases/mercedes-gle53.webp"),
     position: "center 48%",
   },
   {
@@ -100,7 +102,7 @@ export const cases = [
     route: "Канада → Тбилиси",
     time: "39 дней",
     service: "под ключ",
-    image: "/assets/cases/mercedes-v300d.webp",
+    image: withBasePath("/assets/cases/mercedes-v300d.webp"),
     position: "center 50%",
   },
 ];
