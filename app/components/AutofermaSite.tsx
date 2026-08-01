@@ -195,10 +195,10 @@ function SocialDock({ variant }: { variant: "desktop" | "mobile" }) {
         <i />
       </button>
       <a href={brand.telegramUrl} aria-label="Telegram" title="Telegram">
-        TG
+        <img src="/assets/icons/telegram.svg" alt="" />
       </a>
       <a href={brand.whatsappUrl} aria-label="WhatsApp" title="WhatsApp">
-        WA
+        <img src="/assets/icons/whatsapp.svg" alt="" />
       </a>
     </div>
   );
@@ -254,7 +254,6 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
             Получить расчёт <span>↗</span>
           </a>
         </div>
-        <div className="desktop-scroll-cue">SCROLL <i /></div>
       </section>
 
       <section className="desktop-map-section" id="geography">
@@ -276,9 +275,11 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
       <section className="desktop-process" id="process">
         <div
           className="desktop-process-visual"
-          style={{ backgroundPosition: activeStep.imagePosition }}
+          style={{
+            backgroundImage: `linear-gradient(180deg, rgba(6,14,23,.08), rgba(6,14,23,.9)), url(${activeStep.image})`,
+            backgroundPosition: activeStep.imagePosition,
+          }}
           key={activeStep.number}
-          data-reveal="left"
         >
           <div className="desktop-process-visual-label">
             <span>ЭТАП {activeStep.number}</span>
@@ -320,8 +321,7 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
             <h2>Доставленные автомобили</h2>
           </div>
           <p>
-            Не каталог, а примеры задач, которые мы решаем для клиентов по
-            всему миру.
+            Примеры задач, которые мы решаем для клиентов по всему миру.
           </p>
         </div>
         <div className="desktop-case-grid">
@@ -329,16 +329,22 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
             <article
               className={`desktop-case-card desktop-case-card-${index + 1}`}
               key={item.model}
-              style={{ backgroundPosition: item.position }}
               data-reveal="up"
             >
+              <img
+                className="desktop-case-image"
+                src={item.image}
+                alt={item.model}
+                style={{ objectPosition: item.position }}
+              />
+              <div className="desktop-case-shade" />
               <div className="desktop-case-index">0{index + 1}</div>
               <div className="desktop-case-meta">
                 <span>{item.model}</span>
                 <strong>{item.route}</strong>
                 <div>
-                  <small>◷ {item.time}</small>
-                  <small>◇ {item.service}</small>
+                  <small><img src="/assets/icons/calendar.svg" alt="" />{item.time}</small>
+                  <small><img src="/assets/icons/key.svg" alt="" />{item.service}</small>
                 </div>
               </div>
             </article>
@@ -360,21 +366,43 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
           <span className="desktop-socials-handle">@autoferma_</span>
         </div>
         <div className="desktop-socials-audience" data-reveal="right">
-          <div className="desktop-social-card desktop-social-card-instagram">
-            <span>INSTAGRAM</span>
-            <strong>440 000</strong>
-            <small>подписчиков</small>
-            <i>01</i>
-          </div>
-          <div className="desktop-social-card desktop-social-card-tiktok">
-            <span>TIKTOK</span>
-            <strong>330 000</strong>
-            <small>подписчиков</small>
-            <i>02</i>
-          </div>
+          <a
+            className="desktop-social-card desktop-social-card-instagram"
+            href="https://www.instagram.com/autoferma_/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Открыть Instagram Autoferma"
+          >
+            <span>INSTAGRAM · @AUTOFERMA_</span>
+            <div className="desktop-social-card-screen">
+              <img src="/assets/social/instagram-profile.webp" alt="Профиль Autoferma в Instagram" />
+            </div>
+            <div className="desktop-social-card-caption">
+              <strong>415 000+</strong>
+              <small>подписчиков</small>
+              <i>↗</i>
+            </div>
+          </a>
+          <a
+            className="desktop-social-card desktop-social-card-tiktok"
+            href="https://www.tiktok.com/@autoferma"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Открыть TikTok Autoferma"
+          >
+            <span>TIKTOK · @AUTOFERMA</span>
+            <div className="desktop-social-card-screen">
+              <img src="/assets/social/tiktok-profile.webp" alt="Профиль Autoferma в TikTok" />
+            </div>
+            <div className="desktop-social-card-caption">
+              <strong>550 000+</strong>
+              <small>подписчиков</small>
+              <i>↗</i>
+            </div>
+          </a>
           <div className="desktop-socials-total">
-            <span>ОБЩАЯ АУДИТОРИЯ</span>
-            <strong>770 000+</strong>
+            <span>ДВА КАНАЛА · ОДИН ПОДХОД</span>
+            <strong>Автомобили без границ</strong>
           </div>
         </div>
       </section>
@@ -384,10 +412,6 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
           <span className="section-kicker">НАЧАТЬ ПОДБОР</span>
           <h2>Ваш следующий автомобиль может быть где угодно</h2>
           <p>Мы найдём его и доставим к вам.</p>
-          <div className="desktop-lead-contact-placeholder">
-            <span>Контакты будут добавлены позже</span>
-            <strong>Ответим в удобном мессенджере</strong>
-          </div>
         </div>
         <div data-reveal="right"><LeadForm variant="desktop" /></div>
       </section>
@@ -474,9 +498,11 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
         </div>
         <div
           className="mobile-process-visual"
-          style={{ backgroundPosition: activeStep.imagePosition }}
+          style={{
+            backgroundImage: `linear-gradient(180deg, rgba(6,14,23,.06), rgba(6,14,23,.92)), url(${activeStep.image})`,
+            backgroundPosition: activeStep.imagePosition,
+          }}
           key={activeStep.number}
-          data-reveal="up"
         >
           <div><span>ЭТАП {activeStep.number}</span><strong>{activeStep.title}</strong><p>{activeStep.text}</p></div>
         </div>
@@ -500,11 +526,20 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
       <section className="mobile-cases" id="mobile-cases">
         <span className="section-kicker">РЕАЛЬНЫЕ МАРШРУТЫ</span>
         <h2>Доставленные автомобили</h2>
+        <p className="mobile-cases-intro">Примеры задач, которые мы решаем для клиентов по всему миру.</p>
         <div className="mobile-case-list">
           {cases.map((item, index) => (
-            <article key={item.model} style={{ backgroundPosition: item.position }}>
+            <article key={item.model} data-reveal="up">
+              <img className="mobile-case-image" src={item.image} alt={item.model} style={{ objectPosition: item.position }} />
+              <div className="mobile-case-shade" />
               <span>0{index + 1} · {item.model}</span>
-              <div><strong>{item.route}</strong><small>◷ {item.time} · ◇ {item.service}</small></div>
+              <div className="mobile-case-meta">
+                <strong>{item.route}</strong>
+                <small>
+                  <span><img src="/assets/icons/calendar.svg" alt="" />{item.time}</span>
+                  <span><img src="/assets/icons/key.svg" alt="" />{item.service}</span>
+                </small>
+              </div>
             </article>
           ))}
         </div>
@@ -519,9 +554,18 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
           <span className="mobile-socials-handle">@autoferma_</span>
         </div>
         <div className="mobile-audience" data-reveal="up">
-          <div><span>Instagram</span><strong>440 000</strong><small>подписчиков</small></div>
-          <div><span>TikTok</span><strong>330 000</strong><small>подписчиков</small></div>
+          <a href="https://www.instagram.com/autoferma_/" target="_blank" rel="noreferrer" aria-label="Открыть Instagram Autoferma">
+            <span>Instagram · @autoferma_</span>
+            <div><img src="/assets/social/instagram-profile.webp" alt="Профиль Autoferma в Instagram" /></div>
+            <strong>415 000+</strong><small>подписчиков · открыть ↗</small>
+          </a>
+          <a href="https://www.tiktok.com/@autoferma" target="_blank" rel="noreferrer" aria-label="Открыть TikTok Autoferma">
+            <span>TikTok · @autoferma</span>
+            <div><img src="/assets/social/tiktok-profile.webp" alt="Профиль Autoferma в TikTok" /></div>
+            <strong>550 000+</strong><small>подписчиков · открыть ↗</small>
+          </a>
         </div>
+        <div className="mobile-socials-note" data-reveal="up"><span>ДВА КАНАЛА · ОДИН ПОДХОД</span><strong>Автомобили без границ</strong></div>
       </section>
 
       <section className="mobile-lead" id="mobile-lead">

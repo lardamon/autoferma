@@ -4,7 +4,7 @@ export const brand = {
   whatsappUrl: "#lead",
 };
 
-// Временные значения — заменить на подтверждённые цифры заказчика.
+// Временные значения — заменим на подтверждённые цифры заказчика.
 export const stats = [
   { value: "480+", label: "автомобилей" },
   { value: "390+", label: "клиентов" },
@@ -38,60 +38,69 @@ export const processSteps = [
     number: "01",
     title: "Подбор",
     text: "Находим автомобиль под ваш бюджет, требования и комплектацию.",
-    imagePosition: "52% 64%",
+    image: "/assets/process/01-selection.webp",
+    imagePosition: "center 54%",
   },
   {
     number: "02",
     title: "Проверка",
     text: "Проверяем историю, состояние, документы и продавца до сделки.",
-    imagePosition: "72% 62%",
+    image: "/assets/process/02-inspection.webp",
+    imagePosition: "center 54%",
   },
   {
     number: "03",
     title: "Покупка",
     text: "Согласовываем финальную стоимость и полностью контролируем оплату.",
-    imagePosition: "63% 58%",
+    image: "/assets/process/03-purchase.webp",
+    imagePosition: "center 56%",
   },
   {
     number: "04",
     title: "Доставка",
     text: "Организуем морской и наземный маршрут до нужной точки мира.",
-    imagePosition: "20% 47%",
+    image: "/assets/process/04-delivery.webp",
+    imagePosition: "center 52%",
   },
   {
     number: "05",
     title: "Таможня и документы",
     text: "Готовим растаможку, реэкспортные и сопроводительные документы.",
-    imagePosition: "8% 48%",
+    image: "/assets/process/05-customs.webp",
+    imagePosition: "center 52%",
   },
   {
     number: "06",
     title: "Передача клиенту",
     text: "Передаём автомобиль и полный комплект готовых документов.",
-    imagePosition: "83% 58%",
+    image: "/assets/process/06-handover.webp",
+    imagePosition: "center 52%",
   },
 ];
 
 export const cases = [
   {
-    model: "Mercedes-Benz G-Class",
+    model: "Bentley Bentayga",
     route: "США → Дубай",
     time: "34 дня",
     service: "под ключ",
-    position: "67% center",
+    image: "/assets/cases/bentley-bentayga.webp",
+    position: "center 50%",
   },
   {
-    model: "Porsche 911",
+    model: "Mercedes-Benz GLE 53 AMG Coupe",
     route: "Европа → Алматы",
     time: "28 дней",
     service: "под ключ",
-    position: "15% center",
+    image: "/assets/cases/mercedes-gle53.webp",
+    position: "center 48%",
   },
   {
-    model: "Range Rover",
+    model: "Mercedes-Benz V300d 4MATIC",
     route: "Канада → Тбилиси",
     time: "39 дней",
     service: "под ключ",
-    position: "93% center",
+    image: "/assets/cases/mercedes-v300d.webp",
+    position: "center 50%",
   },
 ];
