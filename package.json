@@ -14,7 +14,8 @@
     "start:spaceship": "node server.cjs",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "build:cloudflare": "GITHUB_PAGES=true NEXT_DIST_DIR=out NEXT_PUBLIC_SITE_URL=https://autoferma.com next build"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",
