@@ -5,6 +5,7 @@ import { ConceptExperience } from "./ConceptExperience";
 export const metadata: Metadata = {
   title: "AUTOFERMA — Private Selection",
   description: "Интерактивный концепт нового премиального лендинга AUTOFERMA.",
+  robots: { index: false, follow: false },
 };
 
 export default function ConceptPage() {

@@ -354,7 +354,8 @@ a {
   letter-spacing: 0.2em;
 }
 
-.desktop-hero h1 {
+.desktop-hero h1,
+.desktop-hero .desktop-hero-title {
   font-size: clamp(29px, 3.3vw, 56px);
   font-weight: 400;
   letter-spacing: -0.035em;

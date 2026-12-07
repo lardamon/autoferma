@@ -1,0 +1,351 @@
+/* SEO-блок на главной, подвал и посадочные страницы. Палитра — из globals.css. */
+
+.seo-block {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding: clamp(56px, 8vw, 120px) 4vw;
+}
+
+.seo-inner,
+.site-footer-inner,
+.lp-hero,
+.lp-section {
+  margin: 0 auto;
+  max-width: 980px;
+}
+
+.seo-kicker,
+.lp-kicker {
+  color: var(--gold-soft);
+  display: block;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.24em;
+  margin-bottom: 18px;
+}
+
+.seo-inner h2,
+.lp-section h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 420;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  margin: 0 0 22px;
+}
+
+.seo-inner h3 {
+  color: var(--gold-soft);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.2em;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+}
+
+.seo-inner p,
+.lp-section p,
+.lp-lead {
+  color: rgba(240, 236, 228, 0.78);
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+
+.seo-columns {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 44px 0 56px;
+}
+
+.seo-columns ul,
+.lp-links,
+.lp-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.seo-columns li,
+.lp-links li {
+  border-top: 1px solid var(--line);
+}
+
+.seo-columns li:last-child,
+.lp-links li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.seo-columns a,
+.lp-links a {
+  color: var(--paper);
+  display: block;
+  font-size: 15px;
+  padding: 13px 0;
+  text-decoration: none;
+  transition: color 0.2s, padding-left 0.2s;
+}
+
+.seo-columns a:hover,
+.lp-links a:hover {
+  color: var(--gold-soft);
+  padding-left: 8px;
+}
+
+.seo-faq-title {
+  margin-top: 8px;
+}
+
+.lp-faq details {
+  border-top: 1px solid var(--line);
+}
+
+.lp-faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-faq summary {
+  cursor: pointer;
+  font-size: 16px;
+  list-style: none;
+  padding: 18px 36px 18px 0;
+  position: relative;
+}
+
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq summary::after {
+  color: var(--gold-soft);
+  content: "+";
+  font-size: 22px;
+  position: absolute;
+  right: 4px;
+  top: 14px;
+}
+
+.lp-faq details[open] summary::after {
+  content: "–";
+}
+
+.lp-faq details p {
+  margin: 0 0 20px;
+  max-width: 760px;
+}
+
+/* подвал */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 4vw;
+}
+
+.site-footer-inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  max-width: none;
+}
+
+.site-footer strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: 0.24em;
+  margin-bottom: 8px;
+}
+
+.site-footer span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-footer nav a {
+  color: var(--paper);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.site-footer nav a:hover {
+  color: var(--gold-soft);
+}
+
+/* посадочные страницы */
+.lp {
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 100vh;
+}
+
+.lp-header {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 28px;
+  justify-content: space-between;
+  padding: 22px 4vw;
+}
+
+.lp-wordmark {
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: 0.24em;
+  text-decoration: none;
+}
+
+.lp-header nav {
+  display: flex;
+  flex: 1;
+  gap: 28px;
+  justify-content: center;
+}
+
+.lp-header nav a {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.lp-header nav a:hover {
+  color: var(--paper);
+}
+
+.lp-header-cta,
+.lp-button {
+  background: var(--gold-soft);
+  color: #0a1422;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 15px 26px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.lp-header-cta:hover,
+.lp-button:hover {
+  background: var(--paper);
+}
+
+.lp-button-outline {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--paper);
+}
+
+.lp-button-outline:hover {
+  background: transparent;
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+.lp-hero {
+  padding: clamp(40px, 7vw, 96px) 4vw clamp(24px, 4vw, 48px);
+}
+
+.lp-crumbs {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 12px;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.lp-crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lp-crumbs a:hover {
+  color: var(--paper);
+}
+
+.lp-hero h1 {
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  margin: 0 0 26px;
+}
+
+.lp-lead {
+  font-size: 18px;
+  max-width: 760px;
+}
+
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.lp-section {
+  padding: clamp(28px, 4vw, 52px) 4vw;
+}
+
+.lp-section ul:not(.lp-links) li {
+  border-top: 1px solid var(--line);
+  color: rgba(240, 236, 228, 0.82);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 14px 0;
+}
+
+.lp-section ul:not(.lp-links) li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-cta {
+  background: var(--ink-soft);
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+  .lp-header nav {
+    display: none;
+  }
+
+  .lp-header {
+    padding: 18px 20px;
+  }
+
+  .lp-header-cta {
+    padding: 12px 16px;
+  }
+
+  .lp-hero,
+  .lp-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .seo-block {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .site-footer {
+    padding: 28px 20px;
+  }
+
+  .lp-lead {
+    font-size: 16px;
+  }
+}

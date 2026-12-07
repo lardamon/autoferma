@@ -312,7 +312,7 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
         <div className="desktop-hero-bottom">
           <div>
             <span>ПОДБОР · ПРОВЕРКА · ПОКУПКА · ДОСТАВКА</span>
-            <h1>Премиальные автомобили с полным сопровождением сделки</h1>
+            <p className="desktop-hero-title">Премиальные автомобили с полным сопровождением сделки</p>
           </div>
           <a
             className="desktop-primary-button"
@@ -494,10 +494,6 @@ function DesktopSite({ countries, initialCountry }: AutofermaSiteProps) {
         <div data-reveal="right"><LeadForm variant="desktop" /></div>
       </section>
 
-      <footer className="desktop-footer">
-        <strong>AUTOFERMA</strong>
-        <span>© 2026 · Международный автомобильный сервис</span>
-      </footer>
       <SocialDock variant="desktop" />
     </main>
   );
@@ -660,7 +656,6 @@ function MobileSite({ countries, initialCountry }: AutofermaSiteProps) {
         <LeadForm variant="mobile" />
       </section>
 
-      <footer className="mobile-footer"><strong>AUTOFERMA</strong><span>© 2026</span></footer>
       <SocialDock variant="mobile" />
     </main>
   );

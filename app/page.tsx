@@ -1,5 +1,7 @@
 import countries from "world-countries";
+import "./seo.css";
 import { AutofermaSite } from "./components/AutofermaSite";
+import { SeoSection, SiteFooter } from "./components/SeoSection";
 
 export type CountryOption = {
   code: string;
@@ -20,9 +22,13 @@ export default function Home() {
     .sort((a, b) => a.name.localeCompare(b.name, "ru"));
 
   return (
-    <AutofermaSite
-      countries={countryOptions}
-      initialCountry="AE"
-    />
+    <>
+      <AutofermaSite
+        countries={countryOptions}
+        initialCountry="AE"
+      />
+      <SeoSection />
+      <SiteFooter />
+    </>
   );
 }

@@ -3,6 +3,10 @@
 import { FormEvent, useState } from "react";
 import { withBasePath } from "../deployment";
 
+// На обычном PHP-хостинге заявки принимает lead.php (задаётся при сборке).
+const endpoint =
+  process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? withBasePath("/api/lead");
+
 type LeadFormProps = {
   variant: "desktop" | "mobile";
 };
@@ -19,13 +23,16 @@ export function LeadForm({ variant }: LeadFormProps) {
     const payload = Object.fromEntries(new FormData(form).entries());
 
     try {
-      const response = await fetch(withBasePath("/api/lead"), {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
       if (!response.ok) throw new Error("Lead delivery failed");
       setStatus("sent");
+      const ymId = process.env.NEXT_PUBLIC_YM_ID;
+      const ym = (window as unknown as { ym?: (...args: unknown[]) => void }).ym;
+      if (ymId && ym) ym(Number(ymId), "reachGoal", "lead_sent");
       form.reset();
     } catch {
       setStatus("error");
